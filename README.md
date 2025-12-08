@@ -1,114 +1,202 @@
-📚 Educación Superior y Desarrollo Económico
-Análisis de la relación entre matriculación, PBI per cápita y tasa de natalidad (1990–2021)
+🎓 Educación Superior y Desarrollo Económico
+Análisis de matriculación, PBI per cápita y natalidad (1990–2021)
 
-📖 Descripción
+Proyecto Final – Data Science II (Coderhouse)
+Autora: Catalina Siches
 
-El dataset construido presenta información sobre la matriculación en educación superior, el PBI per cápita y la tasa de natalidad de distintos países entre los años 1990 y 2021, junto con el continente correspondiente.
+📘 Descripción General
 
-El objetivo principal es explorar la relación entre el desarrollo económico y el acceso a la educación superior, considerando además la evolución demográfica de cada país.
+Este proyecto analiza cómo factores demográficos, económicos, temporales y geográficos influyen en las matriculaciones de educación superior entre los años 1990 y 2021, abarcando más de 180 países y los 6 continentes.
+
+Se construyó un dataset propio combinando fuentes oficiales (World Bank + UNESCO), se desarrolló un EDA completo, se generaron nuevas variables (como nacimientos estimados 19 años antes), y finalmente se entrenaron varios modelos de Machine Learning para predecir la tasa de matriculación futura.
 
 📊 Fuentes de Datos
-
-Paises por Continente:
+🌍 Continentes y Países
 
 Kaggle – Countries by Continent
+(Para asignar continente de forma estandarizada)
+https://www.kaggle.com/datasets/hserdaraltan/countries-by-continent
 
-https://www.kaggle.com/datasets/hserdaraltan/countries-by-continent?resource=download
-
-Indicadores Económicos y Educativos:
+📈 Indicadores Económicos y Demográficos
 
 World Bank API
 
+PBI per cápita (NY.GDP.PCAP.CD)
+
+Tasa Matriculación Terciario (SE.TER.ENRR)
+
+Tasa de natalidad (SP.DYN.CBRT.IN)
+
+Población total (SP.POP.TOTL)
 https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information
 
-Datos de UNESCO:
+🎓 Datos Educativos
 
-UNESCO Reader (PyPI)
-
+UNESCO API – Tasa bruta de matriculación terciario
 https://pypi.org/project/unesco-reader/
 
 🧾 Diccionario de Datos
-
 Columna	Descripción
+Continente	Continente al que pertenece el país
+Pais	Nombre del país
+Año	Año de referencia del PBI y matriculación
+PIB_PC_USD	Producto Bruto Interno per cápita (USD)
+Porcentaje_Matricula	Tasa bruta de matrícula en educación superior
+Año_Natalidad	Año correspondiente a 19 años previos
+Tasa_Natalidad	Nacimientos por cada 1.000 habitantes
+Nacimientos	Nacimientos estimados (Tasa × Población / 1000)
+PBI_Log / Nacimientos_Log	Transformaciones logarítmicas para estabilizar outliers
+🎯 Objetivo del Proyecto
 
-Continente - Nombre del continente en el cual se encuentra el país.
+El objetivo es predecir la tasa de matriculación en educación superior utilizando:
 
-Pais - Nombre del país.
+PBI per cápita
 
-Año -	Año de los datos del PBI y matriculación.
+Natalidad histórica (19 años antes)
 
-PIB_per_capita_USD - PBI per cápita en dólares del país.
+Nacimientos estimados
 
-Porcentaje_Matriculas - Tasa bruta de matriculación en educación terciaria o universitaria (% de la población en edad correspondiente).
+Año
 
-Año_Natalidad - Año correspondiente a 19 años antes del dato de matriculación.
+Continente
 
-Tasa_Natalidad - Cantidad de nacimientos vivos por cada 1.000 habitantes.
+País
 
-🎯 Objetivo
-
-Entrenar un modelo para predecir la matriculación futura en educación superior a partir de la tasa de natalidad y las proyecciones del PBI per cápita.
-Esto permitirá anticipar la demanda educativa y planificar políticas de acceso o infraestructura de manera eficiente.
+Esto permite anticipar la demanda educativa, planificar recursos y entender qué factores explican mejor la matriculación a nivel global.
 
 💼 Contexto Comercial
 
-El acceso a la educación superior impulsa el desarrollo económico y social de los países.
-Analizar los factores que influyen en la matriculación permite diseñar políticas públicas más efectivas y mejorar la equidad educativa.
+La educación superior tiene un rol clave en el crecimiento económico.
+Conocer qué variables afectan la matriculación ayuda a:
 
-👥 Audiencia
+Planificar infraestructura y financiamiento
 
-Dirigencias y organismos vinculados a la educación superior.
+Diseñar políticas educativas
 
-Áreas de planificación en gobiernos nacionales y regionales.
+Detectar regiones vulnerables
 
-Organizaciones no gubernamentales interesadas en educación y desarrollo.
+Anticipar tendencias demográficas
 
-🧠 Problema Comercial y Contexto
+🧠 Problema a Resolver
 
-En las últimas décadas, la tasa de natalidad ha disminuido globalmente, mientras que las economías muestran fluctuaciones e inestabilidad.
-Ambos factores podrían afectar el porcentaje de matriculación a la educación superior.
+En un mundo donde:
 
-💡 Hipótesis
+La tasa de natalidad disminuye globalmente
 
-La disminución de la natalidad reduce la cantidad de estudiantes potenciales, pero no necesariamente el porcentaje de matriculación, ya que este depende del grupo etario.
+El PBI fluctúa según ciclos económicos
 
-El PBI per cápita influye directamente en la tasa de matriculación: una mayor estabilidad económica permite que más jóvenes continúen su educación en lugar de ingresar al mercado laboral.
+La demanda educativa crece
+
+Es necesario entender qué factor (económico o demográfico) impacta más en quién accede a la educación superior.
+
+💡 Hipótesis de Trabajo
+
+📉 Menor natalidad no necesariamente implica menor porcentaje de matriculación, ya que la métrica es relativa al grupo etario.
+
+💵 Mayor PBI per cápita → Mayor capacidad de los jóvenes para continuar estudios.
+
+🌍 Las diferencias por continente son significativas.
 
 ⚙️ Metodología
+1️⃣ Recolección de Datos
 
-Recolección de datos desde las APIs del World Bank y UNESCO, y dataset de países por continente (Kaggle).
+Llamadas a APIs del World Bank y UNESCO
 
-Limpieza y unificación de los datos, armonizando nombres de países y años.
+Integración del dataset de países por continente
 
-Análisis exploratorio (EDA) con visualizaciones interactivas (Plotly).
+Obtención del PBI per cápita anterior (t-1)
 
-Creación de variables derivadas, como “Año_Natalidad”.
+2️⃣ Limpieza & Unificación
 
-Evaluación de correlaciones entre PBI, natalidad y matriculación.
+Homogeneización nombres de países
 
-Desarrollo de modelo predictivo para estimar futuras tasas de matriculación.
+Merge por código ISO
 
-📈 Resultados Esperados
+Lags temporales y creación de nuevas variables
 
-Determinar qué variable (PBI o natalidad) tiene mayor impacto en la matriculación.
+Eliminación de duplicados y valores inconsistentes
 
-Visualizar tendencias y diferencias entre continentes.
+3️⃣ Feature Engineering
 
-Generar proyecciones de matriculación por país o región.
+Cálculo de nacimientos estimados
 
-Proveer información útil para la planificación educativa y económica.
+Transformaciones logarítmicas para reducir outliers
+
+One-Hot Encoding para continentes
+
+Codificación ordinal para países
+
+4️⃣ EDA (Análisis Exploratorio)
+
+Mapas de calor
+
+Mapas mundiales
+
+Boxplots & scatterplots
+
+Comparaciones entre continentes
+
+5️⃣ Modelado Predictivo
+
+Se entrenaron y compararon varios modelos:
+
+Modelo	R²	RMSE	MAE	Tiempo
+Random Forest	0.946	6.28	3.80	133 s
+Linear Regression	0.61	17+	—	—
+CatBoost Base	0.957	5.64	3.72	1.3 s
+CatBoost GridSearch	0.971	4.60	3.06	368 s
+CatBoost RandomSearch	0.961	5.36	3.35	112 s
+6️⃣ Interpretabilidad
+
+Importancia de features
+
+Comparación entre modelos
+
+SHAP values (para CatBoost)
+
+🏁 Conclusiones Principales
+
+CatBoost + RandomSearch logra el mejor balance entre precisión, eficiencia y escalabilidad.
+
+Para este dataset global:
+🥇 Tasa de Natalidad y Nacimientos Estimados → son las variables más relevantes.
+🥈 El PBI per cápita logarítmico también tiene un impacto fuerte.
+🥉 Pais y Año aportan contexto estructural importante.
+
+La relación demografía–matriculación se mantiene estable, pero las diferencias por continente son significativas.
+
+🔮 Próximos Pasos
+
+Incorporar datos más recientes a medida que estén disponibles
+
+Agregar variables como:
+
+Inversión en educación
+
+Educación pública vs. privada
+
+Egresos de secundaria
+
+Migración estudiantil
+
+Crear modelos por región o clusters de países
+
+Desarrollar una herramienta interactiva de predicción
 
 🧩 Tecnologías Utilizadas
 
-Python (pandas, numpy, matplotlib, plotly, scikit-learn)
+Python: pandas, numpy, matplotlib/plotly, scikit-learn
+
+CatBoost
 
 Google Colab
 
+APIs del World Bank y UNESCO
+
 GitHub
 
-APIs: World Bank, UNESCO
-
-📬 Autora
+👩‍💻 Autora
 
 Catalina Siches
-Proyecto del curso de Data Science – Coder House
+Proyecto Final – Data Science II
+Coderhouse — Comisión 74260
